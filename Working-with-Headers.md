@@ -45,13 +45,13 @@ async fn handle_request(
  we would get an runtime panic error which tells us - 'Headers can no be read after reading body'.
 
 
-For performance reason my_http_server is not caching headers for every request. Developer has to decide the exact actions to cache headers in 'ctx.request' structure by marking at least one of the fields with 'cache_headers' parameter.
+For performance reason my_http_server is not caching headers for every request. Developer has to decide the exact actions to cache headers in 'ctx.request' structure by marking at least one of the fields with '**cache_headers**' parameter.
 
 
 ```rust
 #[derive(MyHttpInput)]
 pub struct RefreshSessionTokenInputData {
-    #[http_body(name = "refreshToken", description = "Refresh token", **cache_headers**)]
+    #[http_body(name = "refreshToken", description = "Refresh token", cache_headers)]
     pub token: String,
 }
 
