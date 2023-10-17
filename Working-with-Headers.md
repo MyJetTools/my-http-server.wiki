@@ -1,4 +1,22 @@
-It's important to know - that my_http_server is using a Hyper framework to serve HTTP Server. By Design if we work with Body - Hyper takes an ownership of the internal structures of Hyper. This makes not possible to read headers in runtime after we had our Body reading.
+Usually Headers can be read as a part of the MyHttpInput Macros using #[http_header()] macros.
+
+```rust
+
+#[derive(MyHttpInput)]
+pub struct MyInputData {
+    #[http_header(name:"headerName", description:"Header description")]
+    pub data_from_header: String,
+}
+```
+
+But sometime we have to read a header during the function 'async fn handle_request(...)'  execution. This is possible to perform with the construction such as:
+
+```rust
+let header_value = ctx.request.get_header("MyHeader");
+```
+
+
+It's important to know - that my_http_server is using a Hyper framework to serve HTTP Server. By Design, if we work with Body - Hyper takes an ownership of some internal structures of Hyper. This makes not possible to read headers in runtime after we had our Body reading operation.
 
 For instance, we have a model which reads some field from body
 
