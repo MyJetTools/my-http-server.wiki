@@ -23,7 +23,7 @@ For instance, we have a model which reads some field from body
 ```rust
 #[derive(MyHttpInput)]
 pub struct RefreshSessionTokenInputData {
-    #[http_body(description:"Auth Login Token")]
+    #[http_body(description:"Refresh token")]
     pub token: String,
 }
 ```
@@ -51,7 +51,7 @@ For performance reason my_http_server is not caching headers for every request. 
 ```rust
 #[derive(MyHttpInput)]
 pub struct RefreshSessionTokenInputData {
-    #[http_body(name = "refreshToken", description = "Refresh token", cache_headers)]
+    #[http_body(description = "Refresh token", cache_headers)]
     pub token: String,
 }
 
