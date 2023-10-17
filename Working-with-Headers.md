@@ -28,7 +28,7 @@ pub struct RefreshSessionTokenInputData {
 }
 ```
 
-That means if we wanted to read header at the moment of handling action
+That means if we wanted to read header at the moment of handling request
 ```rust
 async fn handle_request(
     action: &RefreshSessionAction,
