@@ -51,8 +51,8 @@ For performance reason my_http_server is not caching headers for every request. 
 ```rust
 #[derive(MyHttpInput)]
 pub struct RefreshSessionTokenInputData {
-    #[http_body(name = "refreshToken", description = "Refresh token", cache_headers)]
-    pub refresh_token: String,
+    #[http_body(name = "refreshToken", description = "Refresh token", **cache_headers**)]
+    pub token: String,
 }
 
 ```
