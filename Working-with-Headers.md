@@ -1,4 +1,4 @@
-Usually Headers can be read as a part of the MyHttpInput Macros using #[http_header()] macros.
+Usually Headers can be read as a part of the MyHttpInput Macros using #[http_header()] attribute.
 
 ```rust
 
