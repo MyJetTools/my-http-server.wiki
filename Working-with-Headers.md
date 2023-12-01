@@ -1,3 +1,5 @@
+this article no longer valid from 0.7.0 version...
+
 Usually Headers can be read as a part of the MyHttpInput Macros using #[http_header()] attribute.
 
 ```rust
