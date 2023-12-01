@@ -274,3 +274,30 @@ pub struct IsAliveResponse {
     pub env_info: Option<String>,
 }
 ```
+
+## Custom HttpInputFields based on String 
+
+It's a common pattern to put some restrictions on input field before it getting inside the system. As an Example - Password usually has to be at leas 8 symbols, Special symbol and other requirements.
+
+
+```rust
+#[http_input_field(open_api_type:"Password")]
+pub struct PasswordField(String);
+
+fn process_value(src: &str) -> Result<StrOrString, HttpFailResult> {
+    //Password Validation
+
+    if src.len() < 8 {
+        return Err(HttpFailResult::as_validation_error(
+            "Password must be at least 8 characters long".to_string(),
+        ));
+    }
+
+    let src = src.trim();
+    let src = src.to_lowercase();
+    Ok(StrOrString::create_as_string(src))
+}
+
+
+```
+
