@@ -301,3 +301,19 @@ fn process_value(src: &str) -> Result<StrOrString, HttpFailResult> {
 
 ```
 
+## Working with cookies
+
+```
+   let mut cookies = CookieJar::new();
+
+        cookies.set_cookie(
+            Cookie::new("Test", "Value")
+                .set_domain("/")
+                .set_max_age(24 * 60 * 60),
+        );
+
+        cookies.set_cookie(("Test2".to_string(), "Value".to_string()));
+
+        cookies.set_cookie(("Test3", "Value".to_string()));
+
+```
