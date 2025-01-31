@@ -303,7 +303,7 @@ fn process_value(src: &str) -> Result<StrOrString, HttpFailResult> {
 
 ## Working with cookies
 
-```
+```rust
    let mut cookies = CookieJar::new();
 
         cookies.set_cookie(
